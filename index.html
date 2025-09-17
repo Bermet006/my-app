@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleHub - Модная одежда</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-900">StyleHub</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-purple-600 font-medium">Главная</a>
+                    <a href="#products" class="text-gray-700 hover:text-purple-600 font-medium">Каталог</a>
+                    <a href="#about" class="text-gray-700 hover:text-purple-600 font-medium">О нас</a>
+                    <a href="#contact" class="text-gray-700 hover:text-purple-600 font-medium">Контакты</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-purple-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <button id="cart-btn" class="relative text-gray-700 hover:text-purple-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-purple-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold mb-6">Новая коллекция 2024</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Откройте для себя последние тренды моды. Стильная одежда для каждого случая жизни.</p>
+            <button onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                Смотреть каталог
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center mb-12 text-gray-900">Категории</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center group cursor-pointer" onclick="filterProducts('women')">
+                    <div class="bg-pink-100 rounded-full w-32 h-32 mx-auto mb-4 flex items-center justify-center group-hover:bg-pink-200 transition duration-300">
+                        <span class="text-4xl">👗</span>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900">Женская одежда</h4>
+                </div>
+                <div class="text-center group cursor-pointer" onclick="filterProducts('men')">
+                    <div class="bg-blue-100 rounded-full w-32 h-32 mx-auto mb-4 flex items-center justify-center group-hover:bg-blue-200 transition duration-300">
+                        <span class="text-4xl">👔</span>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900">Мужская одежда</h4>
+                </div>
+                <div class="text-center group cursor-pointer" onclick="filterProducts('accessories')">
+                    <div class="bg-yellow-100 rounded-full w-32 h-32 mx-auto mb-4 flex items-center justify-center group-hover:bg-yellow-200 transition duration-300">
+                        <span class="text-4xl">👜</span>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900">Аксессуары</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900">Популярные товары</h3>
+                <div class="flex space-x-2">
+                    <button onclick="filterProducts('all')" class="filter-btn bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium">Все</button>
+                    <button onclick="filterProducts('women')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Женское</button>
+                    <button onclick="filterProducts('men')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Мужское</button>
+                    <button onclick="filterProducts('accessories')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Аксессуары</button>
+                </div>
+            </div>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">О StyleHub</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Мы - команда энтузиастов моды, которая верит в то, что стиль должен быть доступен каждому. 
+                        Наша миссия - предоставить качественную, стильную одежду по доступным ценам.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">1000+</div>
+                            <div class="text-gray-600">Довольных клиентов</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">500+</div>
+                            <div class="text-gray-600">Товаров в каталоге</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl h-96 flex items-center justify-center">
+                    <span class="text-8xl">🛍️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Контакты</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">📍</span>
+                            <span>Москва, ул. Тверская, 15</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">📞</span>
+                            <span>+7 (495) 123-45-67</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">✉️</span>
+                            <span>info@stylehub.ru</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Быстрые ссылки</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block hover:text-purple-400 transition duration-300">Доставка и оплата</a>
+                        <a href="#" class="block hover:text-purple-400 transition duration-300">Возврат товара</a>
+                        <a href="#" class="block hover:text-purple-400 transition duration-300">Размерная сетка</a>
+                        <a href="#" class="block hover:text-purple-400 transition duration-300">Политика конфиденциальности</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Подписка на новости</h4>
+                    <p class="mb-4 text-gray-300">Получайте информацию о новых коллекциях и скидках</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Ваш email" class="flex-1 px-4 py-2 rounded-l-lg text-gray-900">
+                        <button class="bg-purple-600 px-6 py-2 rounded-r-lg hover:bg-purple-700 transition duration-300">
+                            Подписаться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Корзина</h3>
+                    <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be inserted here -->
+                </div>
+                <div class="border-t pt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-semibold">Итого:</span>
+                        <span id="cart-total" class="font-bold text-xl">0 ₽</span>
+                    </div>
+                    <button class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-300">
+                        Оформить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Products data
+        const products = [
+            { id: 1, name: 'плате', price: 4500, category: 'women', image: '👗' },
+            { id: 2, name: 'рубашка', price: 2800, category: 'men', image: 'https://play-lh.googleusercontent.com/l_bzno3Iq1ApCiHA_9p-crJxc0ryCa0fL6jweDbbJYJ1j9W8yb1w3NT-kDiy-VkSmqAm=w7680-h4320' },
+            { id: 3, name: 'сумка', price: 3200, category: 'accessories', image: '👜' },
+            { id: 4, name: 'Летнее платье', price: 3800, category: 'women', image: '👗' },
+            { id: 5, name: 'Джинсы ', price: 5200, category: 'men', image: '👖' },
+            { id: 6, name: 'часы', price: 8900, category: 'accessories', image: '⌚' },
+            { id: 7, name: 'Блузка', price: 4200, category: 'women', image: '👚' },
+            { id: 8, name: 'Спортивная куртка', price: 6700, category: 'men', image: '' }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Render products
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = productsToRender.map(product => `
+                <div class="bg-white rounded-lg shadow-md card-hover overflow-hidden product-card" data-category="${product.category}">
+                    <div class="h-48 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center">
+                        <img class="text-6xl" src="${product.image}" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-lg mb-2 text-gray-900">${product.name}</h4>
+                        <p class="text-2xl font-bold text-purple-600 mb-4">${product.price.toLocaleString()} ₽</p>
+                        <button onclick="addToCart(${product.id})" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-purple-600', 'text-white');
+
+            // Filter and render products
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(filteredProducts);
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `${totalPrice.toLocaleString()} ₽`;
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center py-2 border-b">
+                    <div class="flex items-center">
+                        <img class="text-6xl" src="${product.image}" />
+                        <div>
+                            <div class="font-medium">${item.name}</div>
+                            <div class="text-sm text-gray-600">${item.price.toLocaleString()} ₽ × ${item.quantity}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Open/close cart
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        });
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        // Close cart when clicking outside
+        document.getElementById('cart-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeCart();
+            }
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fd37096142eebe',t:'MTc1Nzk5MjY5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
